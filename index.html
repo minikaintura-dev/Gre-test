@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRE Data Interpretation Practice</title>
+<style>
+:root{--bg:#faf9f5;--surface-2:#fff;--text-primary:#1f1e1c;--text-secondary:#5f5e5a;--text-muted:#888780;--border:#e4e2da;--border-strong:#cfccc2;--border-stronger:#a8a59b;--bg-neutral:#f1efe8;--bg-accent:#e6f1fb;--border-accent:#378add;--text-accent:#185fa5;--fill-accent:#378add;--fill-primary:#1f1e1c;--on-primary:#fff;--text-danger:#a32d2d;--bg-danger:#fcebeb;--text-warning:#854f0b;--bg-warning:#faeeda;--text-success:#3b6d11;--bg-success:#eaf3de;--radius:8px}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--surface-2:#242423;--text-primary:#ededea;--text-secondary:#b4b2a9;--text-muted:#888780;--border:#333331;--border-strong:#4a4a47;--border-stronger:#6a6a66;--bg-neutral:#2c2c2a;--bg-accent:#0c2a4a;--border-accent:#5a9ee6;--text-accent:#85b7eb;--fill-accent:#5a9ee6;--fill-primary:#ededea;--on-primary:#1a1a19;--text-danger:#f09595;--bg-danger:#3d1515;--text-warning:#fac775;--bg-warning:#3a2a0e;--text-success:#97c459;--bg-success:#1c2b10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+main{max-width:780px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;font-weight:500;margin:0 0 16px}
+h2{font-size:17px;font-weight:500;margin:24px 0 10px}
+button{font:inherit;font-size:14px;color:var(--text-primary);background:transparent;border:1px solid var(--border-strong);border-radius:var(--radius);padding:8px 14px;cursor:pointer}
+button:hover{background:var(--bg-neutral)}
+.primary{background:var(--fill-primary);color:var(--on-primary);border-color:var(--fill-primary)}
+.primary:hover{background:var(--fill-primary);opacity:.88}
+input{font:inherit;color:var(--text-primary);background:var(--surface-2);border:1px solid var(--border-strong);border-radius:var(--radius);padding:8px 10px}
+.t{border-collapse:collapse;font-size:13px;width:100%}
+.t td,.t th{border:1px solid var(--border-strong);padding:4px 8px;text-align:center}
+.t th{font-weight:500;background:var(--bg-neutral)}
+.card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin:0 0 12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px;padding:10px 14px;min-height:44px;font-size:15px}
+.opt.sel,.seg.sel{outline:2px solid var(--border-accent);background:var(--bg-accent)}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font-size:14px;line-height:1.25}
+.fr span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.m{background:var(--bg-neutral);border-radius:var(--radius);padding:12px}
+.m p{margin:0}.m .k{font-size:13px;color:var(--text-secondary)}.m .v{font-size:22px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text-secondary);margin-top:6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.lt{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-secondary)}
+.nv{width:36px;height:30px;padding:0;font-size:12px}
+.nv.done{background:var(--bg-accent);color:var(--text-accent)}
+.nv.mk{background:var(--bg-warning);color:var(--text-warning)}
+.nv.cur{outline:2px solid var(--border-accent)}
+.muted{color:var(--text-secondary);font-size:14px}
+details summary{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>GRE data interpretation practice</h1>
+<div id="app"></div>
+</main>
+<script>
+const app=document.getElementById('app');
+const f=(n,d)=>'<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>';
+const tb=(h,r)=>'<div style="overflow-x:auto"><table class="t"><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const tx=(x,y,s,a)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="fill:var(--text-secondary);font-size:11px">'+s+'</text>';
+const ln=(x1,y1,x2,y2,mj)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="stroke:var('+(mj?'--border-stronger':'--border-strong')+');stroke-width:'+(mj?0.8:0.4)+'"/>';
+const lgd=a=>'<div class="lg">'+a.map(s=>'<span><span class="sw" style="background:'+s.c+'"></span>'+s.n+'</span>').join('')+'</div>';
+const cap=s=>'<p style="margin:4px 0 0;font-size:12px;color:var(--text-muted)">'+s+'</p>';
+function line(o){const W=640,H=o.h,L=40,R=12,T=10,B=26,pw=W-L-R,ph=H-T-B,n=o.x.length,X=i=>L+20+(pw-40)*i/(n-1),Y=v=>T+ph*(1-(v-o.min)/(o.max-o.min));let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">';for(let v=o.min;v<=o.max+.001;v+=o.mi){const mj=(v-o.min)%o.mj===0;s+=ln(L,Y(v),W-R,Y(v),mj);if(mj)s+=tx(L-6,Y(v)+4,v,'end')}o.x.forEach((t,i)=>s+=tx(X(i),H-6,t));o.s.forEach(e=>{s+='<polyline points="'+e.v.map((v,i)=>X(i)+','+Y(v)).join(' ')+'" fill="none" stroke="'+e.c+'" stroke-width="2"'+(e.d?' stroke-dasharray="5 4"':'')+'/>';e.v.forEach((v,i)=>s+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.5" fill="'+e.c+'"/>')});return s+'</svg>'+(o.s.length>1?lgd(o.s):'')}
+function bars(o){const W=640,H=o.h,L=40,R=12,T=16,B=26,pw=W-L-R,ph=H-T-B,n=o.x.length,gw=pw/n,ns=o.s.length,bw=gw*0.6/ns,Y=v=>T+ph*(1-v/o.max);let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">';for(let v=0;v<=o.max;v+=o.mi){const mj=v%o.mj===0;s+=ln(L,Y(v),W-R,Y(v),mj);if(mj)s+=tx(L-6,Y(v)+4,v,'end')}o.x.forEach((t,i)=>{s+=tx(L+gw*(i+.5),H-6,t);o.s.forEach((e,j)=>{const x=L+gw*(i+.5)-ns*bw/2+j*bw,v=e.v[i];s+='<rect x="'+x+'" y="'+Y(v)+'" width="'+(bw-2)+'" height="'+(Y(0)-Y(v))+'" fill="'+e.c+'" rx="2"/>';if(o.lab)s+='<text x="'+(x+bw/2-1)+'" y="'+(Y(v)-4)+'" text-anchor="middle" style="fill:var(--text-primary);font-size:11px">'+v+'</text>'})});return s+'</svg>'+(ns>1?lgd(o.s):'')}
+function pie(d){const r=68,c=75;let a=-Math.PI/2,s='<svg viewBox="0 0 150 150" width="150" height="150" style="flex:none">';d.forEach(e=>{const b=a+e.v/100*2*Math.PI,big=(b-a)>Math.PI?1:0;s+='<path d="M'+c+','+c+' L'+(c+r*Math.cos(a))+','+(c+r*Math.sin(a))+' A'+r+','+r+' 0 '+big+' 1 '+(c+r*Math.cos(b))+','+(c+r*Math.sin(b))+' Z" fill="'+e.c+'" style="stroke:var(--surface-2);stroke-width:1.5"/>';a=b});return '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px">'+s+'</svg><div style="font-size:13px;line-height:1.9">'+d.map(e=>'<div><span class="sw" style="background:'+e.c+'"></span>'+e.n+': '+e.v+'%</div>').join('')+'</div></div>'}
+function scatter(p){const W=460,H=400,L=40,R=12,T=10,B=30,pw=W-L-R,ph=H-T-B,X=v=>L+pw*(v-50)/50,Y=v=>T+ph*(1-(v-50)/50);let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;max-width:460px">';for(let v=50;v<=100;v+=2){const mj=v%10===0;s+=ln(L,Y(v),W-R,Y(v),mj)+ln(X(v),T,X(v),T+ph,mj);if(mj)s+=tx(L-6,Y(v)+4,v,'end')+tx(X(v),H-12,v)}p.forEach(q=>s+='<circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="4" style="fill:var(--text-primary)"/>');return s+'</svg>'+cap('Horizontal axis: score on exam 1. Vertical axis: score on exam 2. Each dot is one student; every score is a whole number.')}
+const P1=['#7F77DD','#1D9E75','#D85A30','#EF9F27','#888780'];
+const SETNAMES=['Earth land and water','Food consumption','Journalism course','Wooden boards','Temporary employment','Summer rentals','Exam scores','Neighborhood population','Customer calls','Florida land areas'];
+const SETS=[
+{t:"Distribution of the Earth's land and water area",h:'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">'+tb(['Continent','Area (sq km)'],[['Asia','44,579,000'],['Africa','30,065,000'],['North America','24,256,000'],['South America','17,819,000'],['Antarctica','13,209,000'],['Europe','9,938,000'],['Australia','7,687,000'],['Total','147,553,000']])+tb(['Ocean','Percent of the water area of the Earth'],[['Pacific','46.0%'],['Atlantic','23.9%'],['Indian','20.3%'],['Arctic','2.6%'],['Total','92.8%']])+'</div><p style="margin:10px 0 0;font-size:13px;line-height:1.7">Land area of the Earth: 148,429,000 sq km<br>Water area of the Earth: 361,637,000 sq km<br>Total area of the Earth: 510,066,000 sq km</p>'},
+{t:"Annual per capita consumption of five foods in the United States (weight in pounds)",h:line({h:340,min:0,max:120,mi:2,mj:10,x:[1920,1930,1940,1950,1960,1970,1980,1990],s:[{n:'Fresh vegetables',c:'#378ADD',v:[95,112,117,115,106,99,93,111]},{n:'Poultry',c:'#D85A30',v:[13,17,17,24,34,49,42,63]},{n:'Coffee',c:'#888780',v:[12,12.5,15.5,16,16,14,10,10]},{n:'Ice cream',c:'#D4537E',d:1,v:[7.5,10,11.5,17,18,17.5,18,16]},{n:'Cheese',c:'#1D9E75',v:[4,4.5,6,8,8.3,11.5,18,24.5]}]})},
+{t:"Performance of seven students in a journalism course",h:tb(['Student','Articles read','Words read (thousands)','Articles written','Words written (thousands)'],[['A',31,'27.9',5,'6.4'],['B',19,'22.5',9,'8.2'],['C',27,'24.4',8,'9.6'],['D',28,'28.4',8,'7.5'],['E',17,'23.6',7,'6.0'],['F',40,'31.0',10,'9.1'],['G',30,'26.4',11,'9.9']])+'<p style="margin:14px 0 4px;font-size:13px;color:var(--text-secondary)">Project grade and course grade</p>'+bars({h:220,max:100,mi:10,mj:20,x:['A','B','C','D','E','F','G'],s:[{n:'Project',c:'#AFA9EC',v:[89,73,97,60,55,92,50]},{n:'Course',c:'#534AB7',v:[87,81,84,67,58,83,75]}]})},
+{t:"Price of wooden boards, by board width and type of wood (dollars per linear foot)",h:tb(['Board width (inches)','Maple','Oak','Poplar'],[[4,'$1.50','$1.70','$1.00'],[6,'$2.25','$2.65','$1.60'],[8,'$2.90','$3.20','$2.20'],[10,'$3.75','$4.25','$2.75'],[12,'$4.25','$5.55','$3.45']])+cap('All types of boards listed are 1 inch thick.')},
+{t:"Temporary employment in Germany, 1993–1999",h:'<p style="margin:0 0 4px;font-size:13px;color:var(--text-secondary)">Number of temporary employees (thousands)</p>'+bars({h:230,max:300,mi:25,mj:50,lab:1,x:[1993,1994,1995,1996,1997,1998,1999],s:[{n:'Employees',c:'#888780',v:[121,138,176,178,213,253,286]}]})+'<p style="margin:14px 0 0;font-size:13px;color:var(--text-secondary)">Percent of temporary employees by length of employment contract, 1999</p>'+pie([{n:'Less than 1 week',v:12.3,c:'#B4B2A9'},{n:'1 week to 3 months',v:52.4,c:'#5F5E5A'},{n:'More than 3 months',v:35.3,c:'#D3D1C7'}])},
+{t:"Weekly rental rates for Realtor M's summer houses on Island X",h:tb(['Location','2 bedrooms','3 bedrooms','4 bedrooms'],[['Oceanside','$800','$900','$1,000'],['Bayside','$600','$700','$800'],['Inland','$500','$600','$700']])},
+{t:"Scores for 15 students on two exams",h:scatter([[51,56],[52,52],[54,94],[58,78],[60,52],[70,100],[74,60],[76,58],[80,90],[84,86],[90,82],[94,92],[96,86],[100,100],[100,86]])},
+{t:"Population data for five neighborhoods of City X, 1930 and 1990",h:tb(['Neighborhood','Total pop. 1930','Total pop. 1990','Foreign-born 1930','Foreign-born 1990'],[['R','228,100','217,400','91,200','66,600'],['S','219,100','100,700','78,700','11,700'],['T','102,800','150,100','20,200','25,400'],['U','79,700','47,300','43,100','18,200'],['V','5,600','9,100','1,700','4,900'],['Total','635,300','524,600','234,900','126,800']])+'<p style="margin:14px 0 0;font-size:13px;color:var(--text-secondary)">Percent of foreign-born population in neighborhood V by region of origin, 1990</p>'+pie([{n:'Asia',v:37,c:P1[0]},{n:'South and Central America',v:23,c:P1[1]},{n:'Other',v:11,c:P1[4]},{n:'Europe',v:29,c:P1[3]}])},
+{t:"Customer service phone calls received by a business during a certain week",h:'<p style="margin:0 0 4px;font-size:13px;color:var(--text-secondary)">Daily number of calls received</p>'+line({h:260,min:40,max:90,mi:5,mj:10,x:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],s:[{n:'Calls',c:'#378ADD',v:[82,74,56,48,55,44,41]}]})+'<p style="margin:14px 0 0;font-size:13px;color:var(--text-secondary)">Calls received during the week, by type</p>'+pie([{n:'Service issues',v:55,c:P1[0]},{n:'Billing issues',v:20,c:P1[1]},{n:'New subscriptions',v:12,c:P1[2]},{n:'Subscription cancellations',v:8,c:P1[3]},{n:'Other',v:5,c:P1[4]}])},
+{t:"Land areas in selected Florida counties, 2000 and 2030",h:tb(['County','Total land area (sq miles)','Acres available for development, 2000','Acres available, 2030 (projected)'],[['Brevard','1,018','254,300','210,600'],['Lake','953','329,300','218,500'],['Orange','907','281,000','82,700'],['Osceola','1,322','589,600','512,600'],['Polk','1,874','784,700','706,900'],['Seminole','308','85,300','23,500'],['Volusia','1,103','398,400','337,500']])}
+];
+const QS=[
+{s:0,q:"Which of the following is closest to the ratio of the land area of the Earth to the water area of the Earth?",o:['1 to 5','1 to 3','2 to 5','3 to 5','2 to 3'],a:2,e:"148,429,000 ÷ 361,637,000 ≈ 0.41, closest to 2/5 = 0.40."},
+{s:0,q:"The South China Sea occupies 2,974,600 square kilometers of water area of the Pacific Ocean. Approximately what percent of the water area of the Pacific Ocean is occupied by the South China Sea?",o:['2%','6%','10%','14%','18%'],a:0,e:"Pacific = 46% × 361,637,000 ≈ 166.4 million sq km. 2,974,600 ÷ 166.4 million ≈ 1.8%, about 2%."},
+{s:0,q:"Of the water area occupied by the four oceans, the percent occupied by the Indian Ocean is closest to which of the following?",o:['14.3%','20.3%','21.9%','24.8%','27.5%'],a:2,e:"The four oceans make up only 92.8% of the water area, so the Indian Ocean's share of the four is 20.3 ÷ 92.8 ≈ 21.9%."},
+{s:1,q:"For which of the first five years shown was the total annual per capita consumption of coffee and ice cream combined closest to the annual per capita consumption of poultry?",o:['1920','1930','1940','1950','1960'],a:4,e:"1960: coffee ≈ 16 + ice cream ≈ 18 = 34, essentially equal to poultry ≈ 34. In every earlier year the combined total exceeds poultry by about 5 or more pounds."},
+{s:1,q:"The population of the United States was approximately 106 million in 1920 and approximately 249 million in 1990. Based on these population estimates, approximately how many million pounds greater was the total annual consumption of cheese in 1990 than in 1920?",o:['1,000','2,000','4,000','6,000','8,000'],a:3,e:"1990: ≈ 24.5 lb × 249 million ≈ 6,100 million lb. 1920: ≈ 4 lb × 106 million ≈ 424 million lb. Difference ≈ 5,700 million, closest to 6,000."},
+{s:1,q:"Let a, b, and c represent the ranges of the annual per capita consumption of fresh vegetables, poultry, and ice cream, respectively, for the eight years shown. Which of the following statements is true?",o:['a &gt; b &gt; c','a &gt; c &gt; b','b &gt; a &gt; c','b &gt; c &gt; a','c &gt; a &gt; b'],a:2,e:"Vegetables: 117 − 93 ≈ 24. Poultry: 63 − 13 ≈ 50. Ice cream: 18 − 7.5 ≈ 10.5. So b > a > c."},
+{s:2,q:"Which student wrote the longest articles as measured by the average (arithmetic mean) number of words per article?",o:['A','B','C','F','G'],a:0,e:"Words written ÷ articles written: A = 6,400/5 = 1,280; B ≈ 911; C = 1,200; F = 910; G = 900."},
+{s:2,q:"The greatest number of words read by a student exceeded the least number of words read by a student by approximately what percent?",o:['9%','18%','27%','33%','38%'],a:4,e:"Greatest = 31.0 (F), least = 22.5 (B). (31.0 − 22.5) ÷ 22.5 ≈ 37.8%, about 38%. The base of the percent change is the smaller number."},
+{s:2,q:"Of all the articles read, students C, D, and E read the same 2 articles. In addition to these 2 articles, C and D read the same 10 articles, C and E read the same 5 articles, and D and E read the same 7 articles. How many articles were read by at least one of the three students, C, D, and E?",o:['42','44','46','48','50'],a:2,e:"Pairwise overlaps including the common 2: C∩D = 12, C∩E = 7, D∩E = 9. Union = 27 + 28 + 17 − (12 + 7 + 9) + 2 = 46."},
+{s:3,q:"The top surface of a certain 1-inch-thick oak board is 8 inches wide and has an area of 960 square inches. What is the price of this board? (1 foot = 12 inches)",o:['$26.40','$29.00','$32.00','$34.80','$40.00'],a:2,e:"Length = 960 ÷ 8 = 120 inches = 10 feet. 8-inch oak costs $3.20 per linear foot, so 10 × $3.20 = $32.00."},
+{s:3,q:"For the 6-inch-wide boards listed, which of the following is closest to the ratio of the price per linear foot of the least expensive type of board to the price per linear foot of the most expensive type of board?",o:['1 to 2','1 to 3','3 to 4','3 to 5','3 to 6'],a:3,e:"Cheapest 6-inch is poplar at $1.60, most expensive is oak at $2.65. 1.60 ÷ 2.65 ≈ 0.60 = 3/5."},
+{s:3,q:"The price of one maple board that is 8 inches wide and n feet long is $1.50 less than the price of 2 maple boards that are each 4 inches wide and n feet long. What is the value of n?",o:['8','10','12','15','20'],a:3,e:"2.90n = 2(1.50n) − 1.50, so 2.90n = 3.00n − 1.50, giving 0.10n = 1.50 and n = 15."},
+{s:4,q:"Which of the following is closest to the percent increase in the number of temporary employees from 1993 to 1999?",o:['36%','58%','136%','158%','236%'],a:2,e:"(286 − 121) ÷ 121 = 165 ÷ 121 ≈ 1.36, a 136% increase. (236% is the 1999 value as a percent of 1993, a common trap.)"},
+{s:4,q:"In 1999 approximately how many of the temporary employees had an employment contract with a length of at most 3 months?",o:['185,000','150,000','101,000','35,000','19,000'],a:0,e:"At most 3 months = less than 1 week + 1 week to 3 months = 12.3% + 52.4% = 64.7%. 0.647 × 286,000 ≈ 185,000."},
+{s:4,q:"In 1998 the ratio of the number of female temporary employees to the number of male temporary employees was 1 to x, where x &gt; 0. In terms of x, what was the number, in thousands, of female temporary employees in 1998?",o:['253(x − 1)','253(x + 1)',f('253','x'),f('253','x − 1'),f('253','x + 1')],a:4,e:"Female : male = 1 : x, so female : total = 1 : (1 + x). Female = 253/(x + 1) thousand."},
+{s:5,q:"What is the range of all the weekly rental rates in the table?",o:['$100','$200','$300','$400','$500'],a:4,e:"Highest = $1,000 (oceanside, 4 bedrooms); lowest = $500 (inland, 2 bedrooms). Range = $500."},
+{s:5,q:"A group of 10 couples plans to rent bayside summer houses on Island X from Realtor M for a certain week. The total rental cost for the houses will be evenly distributed among the 10 couples, and each couple will have their own bedroom. If Realtor M has at least three bayside summer houses of each type available that week, what is the least possible rental cost per couple?",o:['$400','$300','$240','$220','$190'],a:3,e:"Per bedroom, bayside costs $300 (2BR), ≈ $233 (3BR), $200 (4BR). For exactly 10 bedrooms: 4 + 4 + 2 = $800 + $800 + $600 = $2,200 (4 + 3 + 3 also costs $2,200). $2,200 ÷ 10 = $220."},
+{s:5,q:"If Realtor M's inland summer houses on Island X generate a total weekly rental income of $8,800 when they are all rented, what is the greatest possible number of inland 4-bedroom summer houses that Realtor M can have?",o:['8','9','10','11','12'],a:3,e:"500a + 600b + 700c = 8,800, or 5a + 6b + 7c = 88. c = 12 leaves 4 (impossible with 5s and 6s). c = 11 leaves 11 = 5 + 6. So the maximum is 11."},
+{s:6,q:"The median of the scores on exam 1 was how much higher or lower than the median of the scores on exam 2?",o:['10 lower','6 lower','2 higher','4 higher','8 higher'],a:0,e:"With 15 scores, the median is the 8th value. Exam 1 sorted: 51, 52, 54, 58, 60, 70, 74, 76, … → 76. Exam 2 sorted: 52, 52, 56, 58, 60, 78, 82, 86, … → 86. 76 is 10 lower."},
+{s:6,q:"One of the 15 students had a total score of 182 on the two exams. What is the weighted mean of that student's two scores if the score on exam 1 has a weight of 40 percent and the score on exam 2 has a weight of 60 percent?",o:['89','90','91','92','93'],a:1,e:"Only (96, 86) totals 182. 0.4 × 96 + 0.6 × 86 = 38.4 + 51.6 = 90."},
+{s:6,q:"A pair of students is to be chosen to write a certain report, and each of the chosen students must have a total score of 170 or higher on the two exams. How many different pairs of students meet this requirement?",o:['6','8','16','21','28'],a:4,e:"Totals ≥ 170: (70,100), (80,90), (84,86), (90,82), (94,92), (96,86), (100,86), (100,100) — 8 students. Pairs = C(8,2) = 28. Students at exactly 170 count."},
+{s:7,q:"In 1990 in neighborhood V, "+f(1,3)+" of the foreign-born population whose region of origin was Asia came from China. Approximately what fraction of the entire foreign-born population in neighborhood V came from China?",o:[f(1,12),f(1,8),f(1,5),f(1,4),f(1,3)],a:1,e:"1/3 × 37% ≈ 12.3%, closest to 1/8 = 12.5%."},
+{s:7,q:"A list of the names of the people of the entire 1990 foreign-born population in neighborhood V was generated, with each person's name appearing once. The names of 2 different people will be randomly selected from the list. Which of the following is closest to the probability that both names selected will be names of people whose region of origin was \"Other\"?",o:['0.01','0.11','0.25','0.39','0.49'],a:0,e:"Other = 11% of 4,900 ≈ 539. P = (539/4,900) × (538/4,899) ≈ 0.11 × 0.11 ≈ 0.012, closest to 0.01."},
+{s:7,q:"In 1990 approximately what percent of the total population of neighborhood V was foreign-born with Europe as region of origin?",o:['6%','12%','16%','25%','29%'],a:2,e:"Europe = 29% × 4,900 ≈ 1,421. 1,421 ÷ 9,100 (total population, not foreign-born) ≈ 15.6%, about 16%."},
+{s:8,q:"If 50 percent of the calls received during the week about subscription cancellations were received on Friday, approximately what percent of the calls received on Friday were calls about subscription cancellations?",o:['60%','40%','30%','20%','4%'],a:2,e:"Total calls = 82 + 74 + 56 + 48 + 55 + 44 + 41 = 400. Cancellations = 8% × 400 = 32; half = 16 on Friday. 16 ÷ 55 ≈ 29%, about 30%."},
+{s:8,q:"During the week shown, what is the least possible number of days on which the business could have received one or more calls about service issues?",o:['One','Two','Three','Four','Five'],a:3,e:"Service issues = 55% × 400 = 220 calls. The three busiest days give 82 + 74 + 56 = 212 < 220, so at least four days are needed (adding Friday's 55 covers it)."},
+{s:8,num:1,q:"If a circle graph is to be drawn to show the distribution of the numbers of calls received per day for the week shown, what will be the degree measure of the central angle of the sector representing Thursday? Give your answer to the nearest degree.",a:43,e:"Thursday = 48 of 400 calls. 48/400 × 360° = 43.2°, which rounds to 43."},
+{s:9,q:"In Orange County, the number of acres available for development in 2000 was approximately what fraction of the total land area of the county? (1 square mile = 640 acres)",o:[f(3,20),f(1,3),f(2,5),f(1,2),f(3,4)],a:3,e:"Total area = 907 × 640 = 580,480 acres. 281,000 ÷ 580,480 ≈ 0.48, closest to 1/2."},
+{s:9,q:"Which of the following represents the number of square miles of land that was available for development in Seminole County in 2000? (1 acre = 43,560 square feet and 1 mile = 5,280 feet)",o:[f('(43,560)(5,280)','85,300'),f('(85,300)(43,560)','5,280'),f('(85,300)(43,560)','(5,280)<sup>2</sup>'),f('(85,300)(5,280)','(43,560)<sup>2</sup>'),f('(85,300)(5,280)<sup>2</sup>','43,560')],a:2,e:"Acres to square feet: × 43,560. Square feet to square miles: ÷ (5,280)², since 1 sq mile = 5,280 × 5,280 sq ft."},
+{s:9,q:"In 2000, the population density in Lake County was x people per square mile, and the population density in Osceola County was y people per square mile. What was the population density, in people per square mile, for the two counties combined?",o:[f('x + y','2'),f('x + y','953 + 1,322'),f('953 + 1,322','x + y'),f('953x + 1,322y','953 + 1,322'),f('1,322x + 953y','953 + 1,322')],a:3,e:"Lake's population = 953x, Osceola's = 1,322y. Combined density = total people ÷ total area = (953x + 1,322y)/(953 + 1,322) — a weighted average, not a simple one."}
+];
+
+const HKEY='greDiQuizHistory';
+let mins=52.5,limit=0,order=[],pos=0,ans={},mark={},qTime={},visits={},changes={},cur=null,curStart=0,start0=0,tick=null,confirmEnd=false,done=false;
+const fmt=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const fmtLong=s=>{s=Math.round(s);const m=Math.floor(s/60);return (m?m+' min ':'')+(s%60)+' s'};
+const has=i=>ans[i]!==undefined&&ans[i]!==null;
+const metric=(k,v)=>'<div class="m"><p class="k">'+k+'</p><p class="v">'+v+'</p></div>';
+function loadHist(){try{return JSON.parse(localStorage.getItem(HKEY))||[]}catch(e){return []}}
+function saveHist(h){try{localStorage.setItem(HKEY,JSON.stringify(h.slice(-50)))}catch(e){}}
+function histHTML(){const h=loadHist();if(!h.length)return '';return '<h2>Past attempts</h2><div class="card">'+tb(['Date','Questions','Score','Time used','Avg per question'],h.slice(-10).reverse().map(r=>[new Date(r.d).toLocaleString(),r.n,r.c+' / '+r.n+' ('+Math.round(r.c/r.n*100)+'%)',mmss(r.used),mmss(r.used/r.n)]))+'<div style="margin-top:10px"><button id="clr">Clear history</button></div></div>'}
+function bindHist(){const b=document.getElementById('clr');if(b)b.onclick=()=>{try{localStorage.removeItem(HKEY)}catch(e){}b.closest('.card').previousSibling.remove();b.closest('.card').remove()}}
+
+function setup(){clearInterval(tick);done=true;
+app.innerHTML='<div class="card"><p class="muted" style="margin:0 0 16px">30 questions from 10 data sets under one timer. Move freely between questions and mark any to revisit. Time spent on each question is tracked for your analytics report.</p><p class="muted" style="margin:0 0 8px">Total time</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">'+[[35,'35 min'],[45,'45 min'],[52.5,'52:30 (GRE pace)'],[60,'60 min']].map(o=>'<button class="seg'+(o[0]===mins?' sel':'')+'" data-min="'+o[0]+'">'+o[1]+'</button>').join('')+'</div><button id="startBtn" class="primary">Start quiz</button></div>'+histHTML();
+app.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{mins=+b.dataset.min;app.querySelectorAll('[data-min]').forEach(x=>x.classList.toggle('sel',x===b))});
+document.getElementById('startBtn').onclick=()=>begin(QS.map((_,i)=>i),mins*60);bindHist()}
+
+function leave(){if(cur!==null){qTime[cur]=(qTime[cur]||0)+(Date.now()-curStart)/1000;cur=null}}
+function enter(i){leave();cur=i;curStart=Date.now();visits[i]=(visits[i]||0)+1}
+function liveTime(i){return (qTime[i]||0)+(cur===i?(Date.now()-curStart)/1000:0)}
+function begin(list,secs){order=list;limit=secs;pos=0;ans={};mark={};qTime={};visits={};changes={};cur=null;done=false;confirmEnd=false;start0=Date.now();enter(order[0]);clearInterval(tick);tick=setInterval(upd,250);showQ();window.scrollTo(0,0)}
+function left(){return limit-(Date.now()-start0)/1000}
+function upd(){if(done)return;const l=left(),el=document.getElementById('clkT'),c=document.getElementById('clk'),q=document.getElementById('qT');if(el){el.textContent=fmt(l);c.style.color=l<=60?'var(--text-danger)':l<=300?'var(--text-warning)':'var(--text-primary)';c.style.background=l<=60?'var(--bg-danger)':l<=300?'var(--bg-warning)':'var(--bg-neutral)'}if(q&&cur!==null)q.textContent=mmss(liveTime(cur));if(l<=0)finish(true)}
+
+function showQ(){const i=order[pos],Q=QS[i],D=SETS[Q.s],na=order.filter(has).length;
+let h='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap"><span class="muted">Question '+(pos+1)+' of '+order.length+' · '+na+' answered · on this question <span id="qT">'+mmss(liveTime(i))+'</span></span><span id="clk" style="font-size:16px;font-weight:500;padding:4px 12px;border-radius:var(--radius);background:var(--bg-neutral)">Time left <span id="clkT">'+fmt(left())+'</span></span></div>';
+h+='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px">'+order.map((q,k)=>'<button class="nv'+(mark[q]?' mk':has(q)?' done':'')+(k===pos?' cur':'')+'" data-p="'+k+'" aria-label="Go to question '+(k+1)+'">'+(k+1)+'</button>').join('')+'</div>';
+h+='<div class="lg" style="margin:0 0 14px"><span><span class="sw" style="background:var(--bg-accent)"></span>Answered</span><span><span class="sw" style="background:var(--bg-warning)"></span>Marked for review</span></div>';
+h+='<div class="card"><p style="margin:0 0 10px;font-size:14px;font-weight:500">'+D.t+'</p>'+D.h+'</div>';
+h+='<p style="font-size:16px;line-height:1.7;margin:16px 0 12px">'+Q.q+'</p>';
+if(Q.num)h+='<div style="display:flex;align-items:center;gap:8px"><input id="numIn" type="text" inputmode="decimal" style="width:140px" placeholder="43.5" value="'+(has(i)?ans[i]:'')+'"><span class="muted">degrees</span></div>';
+else h+=Q.o.map((o,k)=>'<button class="opt'+(ans[i]===k?' sel':'')+'" data-k="'+k+'"><span class="lt">'+String.fromCharCode(65+k)+'</span><span>'+o+'</span></button>').join('');
+h+='<p id="err" style="font-size:13px;color:var(--text-danger);min-height:18px;margin:6px 0"></p>';
+h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button id="prev"'+(pos===0?' style="visibility:hidden"':'')+'>← Back</button><button id="mk">'+(mark[i]?'Unmark':'Mark for review')+'</button><span style="flex:1"></span>'+(pos<order.length-1?'<button id="nx">Next →</button>':'')+'<button id="end" class="primary">Submit quiz</button></div><p id="cf" style="font-size:13px;color:var(--text-warning);margin:8px 0 0;text-align:right"></p>';
+app.innerHTML=h;confirmEnd=false;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(ans[i]!==k){if(has(i))changes[i]=(changes[i]||0)+1;ans[i]=k}app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));refreshNav()});
+const ni=document.getElementById('numIn');if(ni)ni.oninput=()=>{const v=ni.value.trim(),e=document.getElementById('err');if(v===''){ans[i]=null;e.textContent=''}else if(isNaN(+v)){ans[i]=null;e.textContent='Enter a number, like 43 or 43.5'}else{ans[i]=+v;e.textContent=''}refreshNav()};
+app.querySelectorAll('.nv').forEach(b=>b.onclick=()=>go(+b.dataset.p));
+document.getElementById('prev').onclick=()=>go(pos-1);const nx=document.getElementById('nx');if(nx)nx.onclick=()=>go(pos+1);
+document.getElementById('mk').onclick=()=>{mark[i]=!mark[i];showQ()};
+document.getElementById('end').onclick=()=>{const un=order.filter(q=>!has(q)).length,mk=order.filter(q=>mark[q]).length;if(!confirmEnd&&(un||mk)){confirmEnd=true;document.getElementById('cf').textContent=(un?un+' unanswered':'')+(un&&mk?', ':'')+(mk?mk+' marked':'')+'. Press submit again to finish.';return}finish(false)};
+upd()}
+function refreshNav(){app.querySelectorAll('.nv').forEach(b=>{const q=order[+b.dataset.p];b.classList.toggle('done',has(q)&&!mark[q])})}
+function go(p){if(p<0||p>=order.length||p===pos)return;pos=p;enter(order[p]);showQ();window.scrollTo(0,0)}
+function isRight(i){const Q=QS[i],a=ans[i];if(!has(i))return false;return Q.num?Math.abs(a-Q.a)<=0.5:a===Q.a}
+function ansText(i){const Q=QS[i];if(!has(i))return 'none';return Q.num?ans[i]+'°':String.fromCharCode(65+ans[i])+'. '+Q.o[ans[i]]}
+
+function timeChart(pace){const n=order.length,W=720,H=240,L=46,R=10,T=18,B=28,pw=W-L-R,ph=H-T-B;const mx=Math.max(pace,...order.map(i=>qTime[i]||0))*1.15||60,Y=v=>T+ph*(1-v/mx),gw=pw/n,bw=Math.max(3,gw*0.7);
+let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">';for(let k=0;k<=4;k++){const v=mx*k/4;s+=ln(L,Y(v),W-R,Y(v),k===0)+tx(L-6,Y(v)+4,mmss(v),'end')}
+order.forEach((i,k)=>{const t=qTime[i]||0,x=L+gw*k+(gw-bw)/2,col=isRight(i)?'#1D9E75':has(i)?'#E24B4A':'#B4B2A9';s+='<rect x="'+x+'" y="'+Y(t)+'" width="'+bw+'" height="'+Math.max(0,Y(0)-Y(t))+'" fill="'+col+'" rx="2"><title>Q'+(i+1)+': '+mmss(t)+'</title></rect>'+tx(x+bw/2,H-10,i+1)});
+s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(pace)+'" y2="'+Y(pace)+'" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="6 4"/>'+tx(W-R,Y(pace)-5,'Target pace '+mmss(pace),'end');
+return s+'</svg>'+lgd([{n:'Correct',c:'#1D9E75'},{n:'Incorrect',c:'#E24B4A'},{n:'Unanswered',c:'#B4B2A9'},{n:'Target pace',c:'#EF9F27'}])}
+
+function finish(timeout){if(done)return;leave();done=true;clearInterval(tick);
+const used=Math.min(limit,(Date.now()-start0)/1000),n=order.length,pace=limit/n,T=i=>qTime[i]||0;
+let c=0,un=0,miss=[];order.forEach(i=>{if(isRight(i))c++;else miss.push(i);if(!has(i))un++});
+const ok=order.filter(isRight),wrong=order.filter(i=>has(i)&&!isRight(i));
+const avg=a=>a.length?a.reduce((s,i)=>s+T(i),0)/a.length:0;
+const over=order.filter(i=>T(i)>pace),slow=[...order].sort((a,b)=>T(b)-T(a)).slice(0,5);
+const hist=loadHist();hist.push({d:Date.now(),n:n,c:c,used:used,limit:limit});saveHist(hist);
+let h=timeout?'<p style="margin:0 0 12px;font-size:14px;color:var(--text-danger)">Time is up. Your answers were submitted automatically.</p>':'';
+h+='<div class="grid">'+metric('Score',c+' / '+n)+metric('Accuracy',Math.round(c/n*100)+'%')+metric('Time used',mmss(used)+' / '+mmss(limit))+metric('Avg per question',mmss(used/n))+metric('Target pace',mmss(pace))+metric('Unanswered',un)+'</div>';
+h+='<h2>Time per question</h2><div class="card">'+timeChart(pace)+'</div>';
+h+='<div class="grid" style="margin-bottom:12px">'+metric('Avg on correct',mmss(avg(ok)))+metric('Avg on incorrect',wrong.length?mmss(avg(wrong)):'—')+metric('Over target pace',over.length+' of '+n)+metric('Fastest',mmss(Math.min(...order.map(T))))+'</div>';
+h+='<div class="card"><p style="margin:0 0 8px;font-weight:500;font-size:15px">Slowest questions</p>'+slow.map(i=>'<div style="display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px solid var(--border)"><span>Q'+(i+1)+' · '+SETNAMES[QS[i].s]+' · '+(isRight(i)?'<span style="color:var(--text-success)">correct</span>':has(i)?'<span style="color:var(--text-danger)">incorrect</span>':'unanswered')+'</span><span>'+mmss(T(i))+'</span></div>').join('')+'</div>';
+const sets=[...new Set(order.map(i=>QS[i].s))];
+h+='<h2>By data set</h2><div class="card">'+tb(['Data set','Questions','Correct','Total time','Avg per question'],sets.map(s=>{const qs=order.filter(i=>QS[i].s===s),tt=qs.reduce((a,i)=>a+T(i),0);return [SETNAMES[s],qs.length,qs.filter(isRight).length,mmss(tt),mmss(tt/qs.length)]}))+'</div>';
+h+='<h2>Question review</h2><div class="card">'+order.map(i=>{const Q=QS[i],r=isRight(i),st=r?'<span style="color:var(--text-success)">Correct</span>':has(i)?'<span style="color:var(--text-danger)">Incorrect</span>':'<span style="color:var(--text-muted)">Unanswered</span>';
+return '<details style="border-bottom:1px solid var(--border);padding:8px 0"><summary style="font-size:14px">Q'+(i+1)+' · '+st+' · '+mmss(T(i))+(T(i)>pace?' <span style="color:var(--text-warning)">(over pace)</span>':'')+'</summary><div style="font-size:14px;line-height:1.7;padding:8px 0 4px 16px"><p style="margin:0 0 6px">'+Q.q+'</p><p style="margin:0">Your answer: '+ansText(i)+'</p><p style="margin:0">Correct answer: '+(Q.num?'43°':String.fromCharCode(65+Q.a)+'. '+Q.o[Q.a])+'</p><p style="margin:0;color:var(--text-muted)">Time: '+mmss(T(i))+' · Visits: '+(visits[i]||0)+' · Answer changes: '+(changes[i]||0)+'</p><p style="margin:6px 0 0;color:var(--text-secondary)">'+Q.e+'</p></div></details>'}).join('')+'</div>';
+h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+(miss.length?'<button id="rm">Retry missed ('+miss.length+')</button>':'')+'<button id="rs">Back to start</button></div>'+histHTML();
+app.innerHTML=h;const rm=document.getElementById('rm');if(rm)rm.onclick=()=>begin(miss,Math.round(pace*miss.length));document.getElementById('rs').onclick=setup;bindHist();window.scrollTo(0,0)}
+
+window.addEventListener('beforeunload',e=>{if(!done){e.preventDefault();e.returnValue=''}});
+setup();
+</script>
+</body>
+</html>
