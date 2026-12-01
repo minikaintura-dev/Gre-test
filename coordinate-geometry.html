@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRE Coordinate Geometry Practice</title>
+<style>
+:root{--bg:#faf9f5;--surface-2:#fff;--text-primary:#1f1e1c;--text-secondary:#5f5e5a;--text-muted:#888780;--border:#e4e2da;--border-strong:#cfccc2;--border-stronger:#a8a59b;--bg-neutral:#f1efe8;--bg-accent:#e6f1fb;--border-accent:#378add;--text-accent:#185fa5;--fill-primary:#1f1e1c;--on-primary:#fff;--text-danger:#a32d2d;--bg-danger:#fcebeb;--text-warning:#854f0b;--bg-warning:#faeeda;--text-success:#3b6d11;--radius:8px}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--surface-2:#242423;--text-primary:#ededea;--text-secondary:#b4b2a9;--text-muted:#888780;--border:#333331;--border-strong:#4a4a47;--border-stronger:#6a6a66;--bg-neutral:#2c2c2a;--bg-accent:#0c2a4a;--border-accent:#5a9ee6;--text-accent:#85b7eb;--fill-primary:#ededea;--on-primary:#1a1a19;--text-danger:#f09595;--bg-danger:#3d1515;--text-warning:#fac775;--bg-warning:#3a2a0e;--text-success:#97c459}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+main{max-width:780px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;font-weight:500;margin:0 0 16px}
+h2{font-size:17px;font-weight:500;margin:24px 0 10px}
+button{font:inherit;font-size:14px;color:var(--text-primary);background:transparent;border:1px solid var(--border-strong);border-radius:var(--radius);padding:8px 14px;cursor:pointer}
+button:hover{background:var(--bg-neutral)}
+.primary{background:var(--fill-primary);color:var(--on-primary);border-color:var(--fill-primary)}
+.primary:hover{background:var(--fill-primary);opacity:.88}
+input{font:inherit;color:var(--text-primary);background:var(--surface-2);border:1px solid var(--border-strong);border-radius:var(--radius);padding:8px 10px}
+.t{border-collapse:collapse;font-size:13px;width:100%}
+.t td,.t th{border:1px solid var(--border-strong);padding:4px 8px;text-align:center}
+.t th{font-weight:500;background:var(--bg-neutral)}
+.card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;margin:0 0 12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px;padding:10px 14px;min-height:44px;font-size:15px}
+.opt.sel,.seg.sel{outline:2px solid var(--border-accent);background:var(--bg-accent)}
+.gopt{flex-direction:column;width:150px;padding:8px;margin:0}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font-size:14px;line-height:1.25}
+.fr span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.m{background:var(--bg-neutral);border-radius:var(--radius);padding:12px}
+.m p{margin:0}.m .k{font-size:13px;color:var(--text-secondary)}.m .v{font-size:22px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text-secondary);margin-top:6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.lt{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-secondary)}
+.lt.sq{border-radius:4px}
+.nv{width:36px;height:30px;padding:0;font-size:12px}
+.nv.done{background:var(--bg-accent);color:var(--text-accent)}
+.nv.mk{background:var(--bg-warning);color:var(--text-warning)}
+.nv.cur{outline:2px solid var(--border-accent)}
+.qc{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin:12px 0 16px;font-size:16px}
+.qc .h{font-weight:500;text-decoration:underline;margin:0 0 4px}
+.muted{color:var(--text-secondary);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>GRE coordinate geometry practice</h1>
+<div id="app"></div>
+</main>
+<script>
+const app=document.getElementById('app');
+const f=(n,d)=>'<span class="fr"><span>'+n+'</span><span>'+d+'</span></span>';
+const tb=(h,r)=>'<div style="overflow-x:auto"><table class="t"><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const tx=(x,y,s,a)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" style="fill:var(--text-secondary);font-size:11px">'+s+'</text>';
+const lab=(x,y,s,a)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'start')+'" style="fill:var(--text-primary);font-size:13px;font-style:italic">'+s+'</text>';
+const ln=(x1,y1,x2,y2,mj)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="stroke:var('+(mj?'--border-stronger':'--border-strong')+');stroke-width:'+(mj?0.8:0.4)+'"/>';
+const lgd=a=>'<div class="lg">'+a.map(s=>'<span><span class="sw" style="background:'+s.c+'"></span>'+s.n+'</span>').join('')+'</div>';
+let uid=0;
+function plane(o){const W=o.w,H=o.h,p=o.p==null?18:o.p,sx=(W-2*p)/(o.x1-o.x0),sy=(H-2*p)/(o.y1-o.y0),X=x=>p+(x-o.x0)*sx,Y=y=>H-p-(y-o.y0)*sy,id='ar'+(uid++);
+let s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" style="display:block;max-width:100%;margin:0 auto"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-primary)"/></marker></defs>';
+if(o.grid){for(let x=Math.ceil(o.x0);x<=o.x1;x++)s+=ln(X(x),Y(o.y0),X(x),Y(o.y1));for(let y=Math.ceil(o.y0);y<=o.y1;y++)s+=ln(X(o.x0),Y(y),X(o.x1),Y(y))}
+(o.poly||[]).forEach(pp=>s+='<polygon points="'+pp.map(q=>X(q[0])+','+Y(q[1])).join(' ')+'" style="fill:var(--border-strong)"/>');
+s+='<line x1="'+X(o.x0)+'" y1="'+Y(0)+'" x2="'+X(o.x1)+'" y2="'+Y(0)+'" style="stroke:var(--text-primary);stroke-width:1" marker-end="url(#'+id+')"/>';
+s+='<line x1="'+X(0)+'" y1="'+Y(o.y0)+'" x2="'+X(0)+'" y2="'+Y(o.y1)+'" style="stroke:var(--text-primary);stroke-width:1" marker-end="url(#'+id+')"/>';
+s+=lab(X(o.x1)-2,Y(0)-6,'x','end')+lab(X(0)+6,Y(o.y1)+10,'y')+lab(X(0)-4,Y(0)+14,'O','end');
+if(o.tk){for(let x=Math.ceil(o.x0);x<o.x1;x++)if(x)s+='<line x1="'+X(x)+'" y1="'+(Y(0)-3)+'" x2="'+X(x)+'" y2="'+(Y(0)+3)+'" style="stroke:var(--text-primary)"/>';for(let y=Math.ceil(o.y0);y<o.y1;y++)if(y)s+='<line x1="'+(X(0)-3)+'" y1="'+Y(y)+'" x2="'+(X(0)+3)+'" y2="'+Y(y)+'" style="stroke:var(--text-primary)"/>'}
+(o.lx||[]).forEach(v=>s+=tx(X(v),Y(0)+15,v));(o.ly||[]).forEach(v=>s+=tx(X(0)-6,Y(v)+4,v,'end'));
+(o.ln||[]).forEach(l=>{s+='<line x1="'+X(l[0])+'" y1="'+Y(l[1])+'" x2="'+X(l[2])+'" y2="'+Y(l[3])+'" style="stroke:var(--text-primary);stroke-width:1.5"/>';if(l[4])s+=lab(X(l[5]),Y(l[6]),l[4],'middle')});
+(o.fn||[]).forEach(fn=>{const pts=[];for(let k=0;k<=160;k++){const x=o.x0+(o.x1-o.x0)*k/160;let y=fn(x);y=Math.max(o.y0-3,Math.min(o.y1+3,y));pts.push(X(x)+','+Y(y))}s+='<polyline points="'+pts.join(' ')+'" fill="none" style="stroke:var(--text-primary);stroke-width:1.6"/>'});
+(o.pt||[]).forEach(q=>{s+='<circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="3.5" style="fill:var(--text-primary)"/>';if(q[2])s+=lab(X(q[0])+5,Y(q[1])-6,q[2])});
+if(o.ex)s+=o.ex(X,Y);return s+'</svg>'}
+const mini=fn=>plane({w:130,h:130,p:12,x0:-4,x1:4,y0:-4,y1:4,tk:1,lx:[-3,3],ly:[3,-3],fn:[fn]});
+const QC=['Quantity A is greater.','Quantity B is greater.','The two quantities are equal.','The relationship cannot be determined from the information given.'];
+const TOPICS=['Lines and slopes','Polygons in the plane','Inequalities and regions','Circles','Distance and midpoint','Graphs of equations'];
+const FIG3=plane({w:260,h:260,x0:-2,x1:5,y0:-2,y1:5,grid:1,lx:[4],ly:[4],pt:[[1,4,'Q'],[3,3,'U'],[-1,2,'R'],[3,1,'T'],[2,-1,'S']]});
+const FIG10=plane({w:240,h:183,x0:-3,x1:2,y0:-0.8,y1:2.8,ln:[[0,0,-2.7,2.27]],pt:[[-1.53,1.29]],ex:(X,Y)=>{const r=22,a=140*Math.PI/180,cx=X(0),cy=Y(0);return '<path d="M'+(cx+r)+','+cy+' A'+r+','+r+' 0 0 0 '+(cx+r*Math.cos(a))+','+(cy-r*Math.sin(a))+'" fill="none" style="stroke:var(--text-primary)"/>'+lab(cx+16,cy-26,'140°')+lab(X(-1.53)+8,Y(1.29)-4,'(a, b)')}});
+const FIG12=plane({w:300,h:285,x0:-4,x1:5,y0:-4,y1:4.5,tk:1,lx:[-3,3],ly:[3,-3],ln:[[-4,2,5,2,'Q',-3.7,2.25],[-2,-4,-2,4.3,'S',-1.7,4.15],[-4,4,4,-4,'R',-3.5,4.1],[-4,-3.4,4.4,3.74,'T',4.2,4.15],[-2.5,-3.925,5,2.45,'U',4.75,3]]});
+const FIG15=plane({w:280,h:228,x0:-3,x1:4,y0:-1,y1:4.5,poly:[[[-2,0],[3,0],[0,3]]],ln:[[-1,4,4,-1],[-2.6,-0.9,0.95,4.425]]});
+const QS=[
+{t:0,num:1,q:"In the xy-plane, what is the x-intercept of the line given by the equation 4x + 3y = 24?",a:6,e:"Set y = 0: 4x = 24, so x = 6."},
+{t:1,multi:1,q:"In the xy-plane, the point (2, 5) is a vertex of a square that has sides of length 3. Which of the following points could be the vertex of the square that is diagonally opposite the vertex (2, 5)?",o:['(−1, 2)','(−1, 8)','(2, 8)','(5, 8)'],a:[0,1,3],e:"The diagonal of a square with side 3 is 3√2, so the opposite vertex must be 3√2 from (2, 5). (−1, 2), (−1, 8), and (5, 8) are each 3 units away horizontally and 3 vertically, a distance of √18 = 3√2. (2, 8) is only 3 away, so it can only be an adjacent vertex."},
+{t:2,fig:FIG3,q:"In the rectangular coordinate system shown, how many of the five points Q, R, S, T, and U have coordinates that satisfy the inequality y &gt; −x + 3?",o:['One','Two','Three','Four','Five'],a:2,e:"Read the points: Q(1, 4), R(−1, 2), S(2, −1), T(3, 1), U(3, 3). Test y &gt; −x + 3: Q: 4 &gt; 2 yes; R: 2 &gt; 4 no; S: −1 &gt; 1 no; T: 1 &gt; 0 yes; U: 3 &gt; 0 yes. Three points."},
+{t:3,q:"In the xy-plane, circle C is centered at (0, 3) and passes through the point (2, 0).",qa:"The area of circle C",qb:"13π",o:QC,a:2,e:"r² = (2 − 0)² + (0 − 3)² = 4 + 9 = 13, so the area is πr² = 13π. The quantities are equal."},
+{t:1,q:"In the xy-plane, a triangle has vertices (0, 3), (b, 3), and (0, 3b), where b is a constant. If the area of the triangle is 18, which of the following is a possible value of b?",o:['−4','−3','2','3','6'],a:1,e:"The right angle is at (0, 3). The legs are |b| and |3b − 3| = 3|b − 1|. Area = ½ · |b| · 3|b − 1| = 18, so |b(b − 1)| = 12. Then b² − b − 12 = 0, giving b = 4 or b = −3. Only −3 is listed."},
+{t:4,q:"M and N are two different points in the plane. Which of the following is true about the set of all points in the plane that are the same distance from M as they are from N?",o:['The set contains no points.','The set contains only one point.','The set contains exactly two points.','The set is a line.','The set is a circle.'],a:3,e:"All points equidistant from M and N form the perpendicular bisector of segment MN, which is a line."},
+{t:3,q:"A circle in the xy-plane is given by the equation (x − a)<sup>2</sup> + (y − b)<sup>2</sup> = c<sup>2</sup>, where a, b, and c are nonzero constants. If the point (b + a, b − a) lies on the circle, which of the following is an equation of the tangent line to the circle at this point?",o:['y = '+f('a','b')+' (x − a − b) + (a − b)','y = '+f('a','b')+' (x − a + b) + (a + b)','y = '+f('a','b')+' (x − b + a) + (a + b)','y = '+f('b','a')+' (x − b + a) + (a + b)','y = '+f('b','a')+' (x − b − a) + (b − a)'],a:4,e:"The center is (a, b). The radius to (a + b, b − a) changes by (b, −a), so its slope is −a/b. The tangent is perpendicular to the radius, so its slope is b/a. Through (a + b, b − a): y = (b/a)(x − b − a) + (b − a)."},
+{t:4,q:"In the rectangular coordinate system, the distance between the points (a, 2) and (b, 6) is 5.",qa:"|a − b|",qb:"3",o:QC,a:2,e:"(a − b)² + (6 − 2)² = 5², so (a − b)² = 9 and |a − b| = 3. The quantities are equal."},
+{t:0,multi:1,q:"In the xy-plane, line n has x-intercept h and y-intercept t, where h and t are positive numbers. Which of the following points must lie on line n?",o:['(h, 0)','(0, h)','(t, 0)','(0, t)','(h, t)','('+f('h','2')+', '+f('t','2')+')'],a:[0,3,5],e:"(h, 0) and (0, t) are the intercepts themselves. (h/2, t/2) is the midpoint of the segment joining them, so it lies on the line too. (0, h) and (t, 0) are on the line only if h = t, and (h, t) never is."},
+{t:0,fig:FIG10,q:"",qa:"|a|",qb:"|b|",o:QC,a:0,e:"The ray makes 180° − 140° = 40° with the negative x-axis. So |b| / |a| = tan 40°, which is less than tan 45° = 1. Therefore |a| &gt; |b|."},
+{t:5,grid:1,q:"In the xy-plane, which of the following best represents the graph of the equation 2y − 2 = "+f('x','2')+" − 3?",o:[mini(x=>0.9*x-1.5),mini(x=>x/4+0.5),mini(x=>-x/4-0.5),mini(x=>x/4-0.5),mini(x=>-x/4+0.5)],a:3,e:"Solve for y: 2y = x/2 − 1, so y = x/4 − 1/2. The slope is small and positive, the y-intercept is −1/2, and the x-intercept is 2. Only graph D matches."},
+{t:0,fig:FIG12,q:"Which of the lines shown in the xy-plane contains only points with coordinates (x, y) for which x = −y?",o:['Q','R','S','T','U'],a:1,e:"x = −y is the line y = −x: it passes through the origin with slope −1. Line R passes through (0, 0) and (−2, 2), so its slope is −1."},
+{t:1,num:1,q:"In quadrant I of the xy-plane, a triangle has vertices at (r, r), (4r, r), and (r, 3r). For what value of r is the area of the triangle equal to 300?",a:10,e:"The legs are 3r (from (r, r) to (4r, r)) and 2r (from (r, r) to (r, 3r)). Area = ½(3r)(2r) = 3r² = 300, so r² = 100 and r = 10 (positive in quadrant I)."},
+{t:5,multi:1,q:"In the xy-plane, which of the following values are x-intercepts of the graph of the equation y = "+f('x − 1','x + 3')+"?",o:['x = 1','x = −3','x = −'+f(1,3)],a:[0],e:"y = 0 only when the numerator is 0: x − 1 = 0, so x = 1. At x = −3 the expression is undefined, and x = −1/3 gives y = (−4/3)/(8/3) = −1/2, not 0."},
+{t:1,fig:FIG15,q:"The shaded triangle in the xy-plane above is bounded by the x-axis and the graphs of y = −x + 3 and y = ("+f(3,2)+")x + 3. What is the area of the triangle?",o:['3','4.5','7.5','10.5','15'],a:2,e:"y = −x + 3 meets the x-axis at x = 3; y = 1.5x + 3 meets it at x = −2. The base is 5 and the height is 3 (the shared y-intercept). Area = ½ × 5 × 3 = 7.5."},
+{t:0,num:1,q:"Line l: y = "+f(3,2)+"x + 8<br>Line k: y = −"+f(2,3)+"x + b<br><br>The x-coordinate of the intersection point of lines l and k is 6. What is the x-intercept of line k? Give your answer as a decimal.",a:31.5,e:"At x = 6, line l gives y = 9 + 8 = 17. Then 17 = −(2/3)(6) + b, so b = 21. For the x-intercept of k: 0 = −(2/3)x + 21, so x = 31.5."},
+{t:1,q:"Three of the vertices of parallelogram RSTU in the xy-plane are R(−3, −2), S(1, −5), and T(9, 1). Which of the following could be the x-coordinate of vertex U?",o:['3','4','5','6','7'],a:2,e:"The diagonals of a parallelogram bisect each other, so U = R + T − S = (−3 + 9 − 1, −2 + 1 + 5) = (5, 4). The x-coordinate is 5."},
+{t:5,grid:1,q:"Which of the following best represents the graph in the xy-plane of y = (x − 2)<sup>2</sup> − x<sup>2</sup>?",o:[mini(x=>-4*x+4),mini(x=>2*x+2),mini(x=>x*x-2),mini(x=>-x*x+1),mini(x=>0.5*x*x*x+1)],a:0,e:"Expand: (x² − 4x + 4) − x² = −4x + 4. The x² terms cancel, leaving a line with negative slope, y-intercept 4, and x-intercept 1: graph A."},
+{t:0,q:"Which of the following is an equation of a line in the xy-plane that has a slope of 2 and that intersects the x-axis at x = 3?",o:['y − 2x − 6 = 0','y − 2x − 3 = 0','y − 2x + 6 = 0','y + 2x + 3 = 0','y + 2x + 6 = 0'],a:2,e:"A line with slope 2 through (3, 0): y = 2(x − 3) = 2x − 6, which rearranges to y − 2x + 6 = 0."},
+{t:4,q:"In the xy-plane, points R and S have coordinates (7a, −10a) and (−13a, −4a), respectively, where a ≠ 0. What are the coordinates of the midpoint of line segment RS?",o:['(−3, −7)','(−7, −3)','(−3, −3)','(−3a, −7a)','(−7a, −3a)'],a:3,e:"Midpoint = ((7a − 13a)/2, (−10a − 4a)/2) = (−3a, −7a). Since a ≠ 0, the a's stay in the answer."}
+];
+
+const HKEY='greCoordGeoHistory',L=k=>String.fromCharCode(65+k);
+let mins=35,limit=0,order=[],pos=0,ans={},mark={},qTime={},visits={},changes={},cur=null,curStart=0,start0=0,tick=null,confirmEnd=false,done=true;
+const fmt=s=>{s=Math.max(0,Math.ceil(s));const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0')};
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const has=i=>QS[i].multi?Array.isArray(ans[i])&&ans[i].length>0:ans[i]!==undefined&&ans[i]!==null;
+const metric=(k,v)=>'<div class="m"><p class="k">'+k+'</p><p class="v">'+v+'</p></div>';
+function loadHist(){try{return JSON.parse(localStorage.getItem(HKEY))||[]}catch(e){return []}}
+function saveHist(h){try{localStorage.setItem(HKEY,JSON.stringify(h.slice(-50)))}catch(e){}}
+function histHTML(){const h=loadHist();if(!h.length)return '';return '<div id="hist"><h2>Past attempts</h2><div class="card">'+tb(['Date','Questions','Score','Time used','Avg per question'],h.slice(-10).reverse().map(r=>[new Date(r.d).toLocaleString(),r.n,r.c+' / '+r.n+' ('+Math.round(r.c/r.n*100)+'%)',mmss(r.used),mmss(r.used/r.n)]))+'<div style="margin-top:10px"><button id="clr">Clear history</button></div></div></div>'}
+function bindHist(){const b=document.getElementById('clr');if(b)b.onclick=()=>{try{localStorage.removeItem(HKEY)}catch(e){}document.getElementById('hist').remove()}}
+
+function setup(){clearInterval(tick);done=true;
+app.innerHTML='<div class="card"><p class="muted" style="margin:0 0 16px">20 coordinate geometry questions under one timer. Move freely between questions and mark any to revisit. Time spent on each question is tracked for your analytics report.</p><p class="muted" style="margin:0 0 8px">Total time</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">'+[[25,'25 min'],[30,'30 min'],[35,'35 min (GRE pace)'],[45,'45 min']].map(o=>'<button class="seg'+(o[0]===mins?' sel':'')+'" data-min="'+o[0]+'">'+o[1]+'</button>').join('')+'</div><button id="startBtn" class="primary">Start quiz</button></div>'+histHTML();
+app.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{mins=+b.dataset.min;app.querySelectorAll('[data-min]').forEach(x=>x.classList.toggle('sel',x===b))});
+document.getElementById('startBtn').onclick=()=>begin(QS.map((_,i)=>i),mins*60);bindHist()}
+
+function leave(){if(cur!==null){qTime[cur]=(qTime[cur]||0)+(Date.now()-curStart)/1000;cur=null}}
+function enter(i){leave();cur=i;curStart=Date.now();visits[i]=(visits[i]||0)+1}
+function liveTime(i){return (qTime[i]||0)+(cur===i?(Date.now()-curStart)/1000:0)}
+function begin(list,secs){order=list;limit=secs;pos=0;ans={};mark={};qTime={};visits={};changes={};cur=null;done=false;confirmEnd=false;start0=Date.now();enter(order[0]);clearInterval(tick);tick=setInterval(upd,250);showQ();window.scrollTo(0,0)}
+function left(){return limit-(Date.now()-start0)/1000}
+function upd(){if(done)return;const l=left(),el=document.getElementById('clkT'),c=document.getElementById('clk'),q=document.getElementById('qT');if(el){el.textContent=fmt(l);c.style.color=l<=60?'var(--text-danger)':l<=300?'var(--text-warning)':'var(--text-primary)';c.style.background=l<=60?'var(--bg-danger)':l<=300?'var(--bg-warning)':'var(--bg-neutral)'}if(q&&cur!==null)q.textContent=mmss(liveTime(cur));if(l<=0)finish(true)}
+
+function showQ(){const i=order[pos],Q=QS[i],na=order.filter(has).length,sel=k=>Q.multi?(ans[i]||[]).includes(k):ans[i]===k;
+let h='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap"><span class="muted">Question '+(pos+1)+' of '+order.length+' · '+na+' answered · on this question <span id="qT">'+mmss(liveTime(i))+'</span></span><span id="clk" style="font-size:16px;font-weight:500;padding:4px 12px;border-radius:var(--radius);background:var(--bg-neutral)">Time left <span id="clkT">'+fmt(left())+'</span></span></div>';
+h+='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px">'+order.map((q,k)=>'<button class="nv'+(mark[q]?' mk':has(q)?' done':'')+(k===pos?' cur':'')+'" data-p="'+k+'" aria-label="Go to question '+(k+1)+'">'+(k+1)+'</button>').join('')+'</div>';
+h+='<div class="lg" style="margin:0 0 14px"><span><span class="sw" style="background:var(--bg-accent)"></span>Answered</span><span><span class="sw" style="background:var(--bg-warning)"></span>Marked for review</span></div>';
+if(Q.fig)h+='<div class="card">'+Q.fig+'</div>';
+if(Q.q)h+='<p style="font-size:16px;line-height:1.7;margin:16px 0 12px">'+Q.q+'</p>';
+if(Q.qa)h+='<div class="qc"><div><p class="h">Quantity A</p><p style="margin:0">'+Q.qa+'</p></div><div><p class="h">Quantity B</p><p style="margin:0">'+Q.qb+'</p></div></div>';
+if(Q.multi)h+='<p class="muted" style="margin:0 0 10px">Indicate all that apply.</p>';
+if(Q.num)h+='<input id="numIn" type="text" inputmode="decimal" style="width:160px" placeholder="Your answer" value="'+(has(i)?ans[i]:'')+'">';
+else if(Q.grid)h+='<div style="display:flex;flex-wrap:wrap;gap:8px">'+Q.o.map((o,k)=>'<button class="opt gopt'+(sel(k)?' sel':'')+'" data-k="'+k+'"><span class="lt">'+L(k)+'</span>'+o+'</button>').join('')+'</div>';
+else h+=Q.o.map((o,k)=>'<button class="opt'+(sel(k)?' sel':'')+'" data-k="'+k+'"><span class="lt'+(Q.multi?' sq':'')+'">'+L(k)+'</span><span>'+o+'</span></button>').join('');
+h+='<p id="err" style="font-size:13px;color:var(--text-danger);min-height:18px;margin:6px 0"></p>';
+h+='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button id="prev"'+(pos===0?' style="visibility:hidden"':'')+'>← Back</button><button id="mk">'+(mark[i]?'Unmark':'Mark for review')+'</button><span style="flex:1"></span>'+(pos<order.length-1?'<button id="nx">Next →</button>':'')+'<button id="end" class="primary">Submit quiz</button></div><p id="cf" style="font-size:13px;color:var(--text-warning);margin:8px 0 0;text-align:right"></p>';
+app.innerHTML=h;confirmEnd=false;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+if(Q.multi){const a=ans[i]||[];if(a.length)changes[i]=(changes[i]||0)+1;ans[i]=a.includes(k)?a.filter(x=>x!==k):a.concat(k);b.classList.toggle('sel',ans[i].includes(k))}
+else{if(ans[i]!==k){if(has(i))changes[i]=(changes[i]||0)+1;ans[i]=k}app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b))}refreshNav()});
+const ni=document.getElementById('numIn');if(ni)ni.oninput=()=>{const v=ni.value.trim(),e=document.getElementById('err');if(v===''){ans[i]=null;e.textContent=''}else if(isNaN(+v)){ans[i]=null;e.textContent='Enter a number, like 6 or 31.5'}else{ans[i]=+v;e.textContent=''}refreshNav()};
+app.querySelectorAll('.nv').forEach(b=>b.onclick=()=>go(+b.dataset.p));
+document.getElementById('prev').onclick=()=>go(pos-1);const nx=document.getElementById('nx');if(nx)nx.onclick=()=>go(pos+1);
+document.getElementById('mk').onclick=()=>{mark[i]=!mark[i];showQ()};
+document.getElementById('end').onclick=()=>{const un=order.filter(q=>!has(q)).length,mk=order.filter(q=>mark[q]).length;if(!confirmEnd&&(un||mk)){confirmEnd=true;document.getElementById('cf').textContent=(un?un+' unanswered':'')+(un&&mk?', ':'')+(mk?mk+' marked':'')+'. Press submit again to finish.';return}finish(false)};
+upd()}
+function refreshNav(){app.querySelectorAll('.nv').forEach(b=>{const q=order[+b.dataset.p];b.classList.toggle('done',has(q)&&!mark[q])})}
+function go(p){if(p<0||p>=order.length||p===pos)return;pos=p;enter(order[p]);showQ();window.scrollTo(0,0)}
+function isRight(i){const Q=QS[i];if(!has(i))return false;if(Q.num)return Math.abs(ans[i]-Q.a)<1e-6;if(Q.multi)return [...ans[i]].sort().join()===[...Q.a].sort().join();return ans[i]===Q.a}
+function txt(i,a){const Q=QS[i];if(Q.num)return String(a);if(Q.multi)return [...a].sort().map(k=>L(k)+'. '+Q.o[k]).join('&nbsp;&nbsp;');return Q.grid?'Graph '+L(a):(L(a)+'. '+Q.o[a])}
+function ansText(i){return has(i)?txt(i,ans[i]):'none'}
+
+function timeChart(pace){const n=order.length,W=720,H=240,Lp=46,R=10,T=18,B=28,pw=W-Lp-R,ph=H-T-B;const mx=Math.max(pace,...order.map(i=>qTime[i]||0))*1.15||60,Y=v=>T+ph*(1-v/mx),gw=pw/n,bw=Math.max(3,gw*0.7);
+let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">';for(let k=0;k<=4;k++){const v=mx*k/4;s+=ln(Lp,Y(v),W-R,Y(v),k===0)+tx(Lp-6,Y(v)+4,mmss(v),'end')}
+order.forEach((i,k)=>{const t=qTime[i]||0,x=Lp+gw*k+(gw-bw)/2,col=isRight(i)?'#1D9E75':has(i)?'#E24B4A':'#B4B2A9';s+='<rect x="'+x+'" y="'+Y(t)+'" width="'+bw+'" height="'+Math.max(0,Y(0)-Y(t))+'" fill="'+col+'" rx="2"><title>Q'+(i+1)+': '+mmss(t)+'</title></rect>'+tx(x+bw/2,H-10,i+1)});
+s+='<line x1="'+Lp+'" x2="'+(W-R)+'" y1="'+Y(pace)+'" y2="'+Y(pace)+'" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="6 4"/>'+tx(W-R,Y(pace)-5,'Target pace '+mmss(pace),'end');
+return s+'</svg>'+lgd([{n:'Correct',c:'#1D9E75'},{n:'Incorrect',c:'#E24B4A'},{n:'Unanswered',c:'#B4B2A9'},{n:'Target pace',c:'#EF9F27'}])}
+
+function finish(timeout){if(done)return;leave();done=true;clearInterval(tick);
+const used=Math.min(limit,(Date.now()-start0)/1000),n=order.length,pace=limit/n,T=i=>qTime[i]||0;
+let c=0,un=0,miss=[];order.forEach(i=>{if(isRight(i))c++;else miss.push(i);if(!has(i))un++});
+const ok=order.filter(isRight),wrong=order.filter(i=>has(i)&&!isRight(i)),avg=a=>a.length?a.reduce((s,i)=>s+T(i),0)/a.length:0;
+const over=order.filter(i=>T(i)>pace),slow=[...order].sort((a,b)=>T(b)-T(a)).slice(0,5);
+const hist=loadHist();hist.push({d:Date.now(),n:n,c:c,used:used,limit:limit});saveHist(hist);
+let h=timeout?'<p style="margin:0 0 12px;font-size:14px;color:var(--text-danger)">Time is up. Your answers were submitted automatically.</p>':'';
+h+='<div class="grid">'+metric('Score',c+' / '+n)+metric('Accuracy',Math.round(c/n*100)+'%')+metric('Time used',mmss(used)+' / '+mmss(limit))+metric('Avg per question',mmss(used/n))+metric('Target pace',mmss(pace))+metric('Unanswered',un)+'</div>';
+h+='<h2>Time per question</h2><div class="card">'+timeChart(pace)+'</div>';
+h+='<div class="grid" style="margin-bottom:12px">'+metric('Avg on correct',ok.length?mmss(avg(ok)):'—')+metric('Avg on incorrect',wrong.length?mmss(avg(wrong)):'—')+metric('Over target pace',over.length+' of '+n)+metric('Fastest',mmss(Math.min(...order.map(T))))+'</div>';
+h+='<div class="card"><p style="margin:0 0 8px;font-weight:500;font-size:15px">Slowest questions</p>'+slow.map(i=>'<div style="display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px solid var(--border)"><span>Q'+(i+1)+' · '+TOPICS[QS[i].t]+' · '+(isRight(i)?'<span style="color:var(--text-success)">correct</span>':has(i)?'<span style="color:var(--text-danger)">incorrect</span>':'unanswered')+'</span><span>'+mmss(T(i))+'</span></div>').join('')+'</div>';
+const tps=[...new Set(order.map(i=>QS[i].t))];
+h+='<h2>By topic</h2><div class="card">'+tb(['Topic','Questions','Correct','Total time','Avg per question'],tps.map(t=>{const qs=order.filter(i=>QS[i].t===t),tt=qs.reduce((a,i)=>a+T(i),0);return [TOPICS[t],qs.length,qs.filter(isRight).length,mmss(tt),mmss(tt/qs.length)]}))+'</div>';
+h+='<h2>Question review</h2><div class="card">'+order.map(i=>{const Q=QS[i],r=isRight(i),st=r?'<span style="color:var(--text-success)">Correct</span>':has(i)?'<span style="color:var(--text-danger)">Incorrect</span>':'<span style="color:var(--text-muted)">Unanswered</span>';
+return '<details style="border-bottom:1px solid var(--border);padding:8px 0"><summary style="font-size:14px;cursor:pointer">Q'+(i+1)+' · '+st+' · '+mmss(T(i))+(T(i)>pace?' <span style="color:var(--text-warning)">(over pace)</span>':'')+'</summary><div style="font-size:14px;line-height:1.7;padding:8px 0 4px 16px">'+(Q.q?'<p style="margin:0 0 6px">'+Q.q+'</p>':'')+(Q.qa?'<p style="margin:0 0 6px">Quantity A: '+Q.qa+' · Quantity B: '+Q.qb+'</p>':'')+'<p style="margin:0">Your answer: '+ansText(i)+'</p><p style="margin:0">Correct answer: '+txt(i,Q.a)+'</p><p style="margin:0;color:var(--text-muted)">Time: '+mmss(T(i))+' · Visits: '+(visits[i]||0)+' · Answer changes: '+(changes[i]||0)+'</p><p style="margin:6px 0 0;color:var(--text-secondary)">'+Q.e+'</p></div></details>'}).join('')+'</div>';
+h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'+(miss.length?'<button id="rm">Retry missed ('+miss.length+')</button>':'')+'<button id="rs">Back to start</button></div>'+histHTML();
+app.innerHTML=h;const rm=document.getElementById('rm');if(rm)rm.onclick=()=>begin(miss,Math.round(pace*miss.length));document.getElementById('rs').onclick=setup;bindHist();window.scrollTo(0,0)}
+
+window.addEventListener('beforeunload',e=>{if(!done){e.preventDefault();e.returnValue=''}});
+setup();
+</script>
+</body>
+</html>
