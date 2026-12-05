@@ -203,3 +203,10 @@ const TESTS = [
   ]
 }
 ];
+
+/* ---------- All questions in one section ---------- */
+const ALL_QUESTIONS = TESTS[0].sections.flatMap(s => s.questions);
+TESTS.unshift({
+  title: "DL-2 Quant — All 27 questions",
+  sections: [{ minutes: 47, questions: ALL_QUESTIONS }]
+});
