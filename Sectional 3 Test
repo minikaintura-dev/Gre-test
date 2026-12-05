@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRE Quant Simulator</title>
+<style>
+:root{--bar:#4a2a5a;--sub:#ecdfe6;--accent:#6b3f80;--ok:#1e7d32;--bad:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#efefef;color:#111}
+.hidden{display:none!important}
+button{font:inherit}
+.btn{background:var(--accent);color:#fff;border:0;padding:9px 16px;border-radius:4px;cursor:pointer;margin:4px 6px 4px 0}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.btn.danger{background:var(--bad)}
+.panel{max-width:820px;margin:30px auto;background:#fff;padding:28px 32px;border:1px solid #ddd;border-radius:6px}
+.panel h1{margin-top:0;color:var(--bar)}
+.card{border:1px solid #ddd;border-radius:6px;padding:14px 18px;margin:12px 0}
+.card h3{margin:0 0 4px}
+.muted{color:#666;font-size:14px}
+table.list{width:100%;border-collapse:collapse;font-size:14px}
+table.list th,table.list td{border-bottom:1px solid #e3e3e3;padding:7px 6px;text-align:left;vertical-align:top}
+/* test chrome */
+.topbar{background:var(--bar);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:7px 12px;gap:10px;flex-wrap:wrap}
+.topbar .name{font-weight:bold;font-size:15px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);padding:6px 13px;border-radius:3px;cursor:pointer;font-size:14px}
+.tb:hover{background:rgba(255,255,255,.15)}
+.tb.on{background:#fff;color:var(--bar)}
+.tb:disabled{opacity:.4;cursor:default}
+.subbar{background:var(--sub);display:flex;justify-content:space-between;align-items:center;padding:6px 14px;font-size:14px;border-bottom:1px solid #cdb9c4}
+#timer{font-weight:bold}
+#timer.low{color:var(--bad)}
+.link{background:none;border:0;cursor:pointer;color:#333;font-size:13px;margin-left:8px;text-decoration:underline}
+.sheet{background:#fff;max-width:1000px;margin:14px auto;min-height:72vh;padding:36px 56px;border:1px solid #bbb;font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.55}
+.stem{margin:0 0 18px}
+.center{text-align:center}
+.figure{text-align:center;margin:6px 0 18px}
+.figure svg{max-width:100%;height:auto}
+.qc{display:grid;grid-template-columns:1fr 1fr;gap:30px;text-align:center;margin:18px 0 24px}
+.qc h4{margin:0 0 8px;font-weight:normal;text-decoration:underline}
+.choices{max-width:680px;margin:0 auto}
+.choice{display:flex;align-items:center;gap:14px;margin:8px 0;padding:5px 10px;border-radius:4px;cursor:pointer}
+.choice:hover{background:#f4eef7}
+.bubble{width:26px;height:17px;border:1.5px solid #333;border-radius:50%;flex-shrink:0;position:relative}
+.box{width:18px;height:18px;border:1.5px solid #333;flex-shrink:0;position:relative}
+.sel .bubble::after{content:"";position:absolute;inset:3px 5px;background:#222;border-radius:50%}
+.sel .box::after{content:"✔";position:absolute;top:-5px;left:2px;font-size:17px}
+.reveal .choice{cursor:default}
+.reveal .choice:hover{background:none}
+.choice.correct{background:#e3f4e5;outline:1px solid var(--ok)}
+.choice.wrong{background:#fbe5e5;outline:1px solid var(--bad)}
+.numeric{text-align:center
